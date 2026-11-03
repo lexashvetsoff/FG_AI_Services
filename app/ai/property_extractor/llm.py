@@ -713,7 +713,7 @@ class LLMClassifierMNN:
 
         except Exception as e:
             logger.error(f"Error processing MNN for {product.code}: {e}")
-        return MNNClassifyResult(code=product.code, mnn_code=None, reasoning=f"Error: {str(e)}")
+            return MNNClassifyResult(code=product.code, mnn_code=None, reasoning=f"Error: {str(e)}")
 
     async def process(self, request: MNNClassifyRequest) -> MNNClassifyResponse:
         """Классифицирует МНН товаров, используя LLM для извлечения и Python для поиска в огромном справочнике."""
