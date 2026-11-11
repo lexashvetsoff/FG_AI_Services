@@ -655,8 +655,9 @@ class LLMClassifierMNN:
             best_match = process.extractOne(
                 query, 
                 dict_choices, 
-                scorer=fuzz.token_set_ratio,
-                score_cutoff=80  # Высокий порог для точности
+                # scorer=fuzz.token_set_ratio,
+                scorer=fuzz.ratio,
+                score_cutoff=85  # Высокий порог для точности
             )
             
             if best_match:
