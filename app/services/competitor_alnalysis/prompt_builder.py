@@ -3,65 +3,230 @@ from app.utils.decimal_encoder import DecimalEncoder
 
 
 class PromptBuilder:
+#     def build(self, context: dict) -> str:
+#         return f"""
+# Ты аналитик фармацевтического ритейла.
+
+# Тебе даны агрегированные данные мониторинга цен.
+
+# Ты анализируешь сегмент: {context["segment"]}
+
+# ВАЖНО:
+# Анализ только внутри сегмента.
+
+# Данные:
+
+# === ГОРОДА ===
+# {json.dumps(context['cities'], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# === КОНКУРЕНТЫ ===
+# {json.dumps(context['competitors'], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# === ТОВАРЫ (TOP по разбросу цен) ===
+# {json.dumps(context['products'], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# === ЗАВЫШЕННЫЕ ТОВАРЫ ===
+# {json.dumps(context["overpriced"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# === НЕДООЦЕНЕННЫЕ ТОВАРЫ ===
+# {json.dumps(context["underpriced"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# === ВЫСОКИЙ РАЗБРОС ===
+# {json.dumps(context["high_variance"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# === ЛИДЕРЫ ПО ГОРОДАМ ===
+# {json.dumps(context["city_leaders"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# Сделай отчет:
+
+# 1. Общая ситуация по городам
+# 2. Кто демпингует / кто дорогой
+# 3. Где мы теряем деньги (недооценка)
+# 4. Где мы проигрываем рынку (завышение)
+# 5. Товары с нестабильным рынком
+# 6. 5 конкретных действий:
+#    - изменить цену
+#    - пересмотреть стратегию
+#    - обратить внимание на товары
+
+# ФОРМАТИРОВАНИЕ:
+# - НЕ используй LaTeX ($...$)
+# - пиши обычный текст
+# - вместо avg_diff_pct → "средняя разница (%)"
+
+# Формат:
+# - четко
+# - по пунктам
+# - с конкретными товарами и городами
+# """
+
     def build(self, context: dict) -> str:
-        return f"""
-Ты аналитик фармацевтического ритейла.
-
-Тебе даны агрегированные данные мониторинга цен.
-
-Ты анализируешь сегмент: {context["segment"]}
-
-ВАЖНО:
-Анализ только внутри сегмента.
-
-Данные:
-
-=== ГОРОДА ===
-{json.dumps(context['cities'], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
-
-=== КОНКУРЕНТЫ ===
-{json.dumps(context['competitors'], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
-
-=== ТОВАРЫ (TOP по разбросу цен) ===
-{json.dumps(context['products'], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
-
-=== ЗАВЫШЕННЫЕ ТОВАРЫ ===
-{json.dumps(context["overpriced"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
-
-=== НЕДООЦЕНЕННЫЕ ТОВАРЫ ===
-{json.dumps(context["underpriced"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
-
-=== ВЫСОКИЙ РАЗБРОС ===
-{json.dumps(context["high_variance"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
-
-=== ЛИДЕРЫ ПО ГОРОДАМ ===
-{json.dumps(context["city_leaders"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
-
-Сделай отчет:
-
-1. Общая ситуация по городам
-2. Кто демпингует / кто дорогой
-3. Где мы теряем деньги (недооценка)
-4. Где мы проигрываем рынку (завышение)
-5. Товары с нестабильным рынком
-6. 5 конкретных действий:
-   - изменить цену
-   - пересмотреть стратегию
-   - обратить внимание на товары
-
-ФОРМАТИРОВАНИЕ:
-- НЕ используй LaTeX ($...$)
-- пиши обычный текст
-- вместо avg_diff_pct → "средняя разница (%)"
-
-Формат:
-- четко
-- по пунктам
-- с конкретными товарами и городами
-"""
+            return f"""
+    Ты аналитик фармацевтического ритейла.
     
+    Тебе даны агрегированные данные мониторинга цен.
+    
+    Ты анализируешь сегмент: {context["segment"]}
+    
+    ВАЖНО:
+    Анализ только внутри сегмента.
+    
+    Данные:
+    
+    === ГОРОДА ===
+    {json.dumps(context['cities'], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+    
+    === КОНКУРЕНТЫ ===
+    {json.dumps(context['competitors'], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+    
+    === ТОВАРЫ (TOP по разбросу цен) ===
+    {json.dumps(context['products'], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+    
+    === ЗАВЫШЕННЫЕ ТОВАРЫ ===
+    {json.dumps(context["overpriced"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+    
+    === НЕДООЦЕНЕННЫЕ ТОВАРЫ ===
+    {json.dumps(context["underpriced"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+    
+    === ВЫСОКИЙ РАЗБРОС ===
+    {json.dumps(context["high_variance"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+    
+    === ЛИДЕРЫ ПО ГОРОДАМ ===
+    {json.dumps(context["city_leaders"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+    
+    Сделай отчет:
+    
+    1. Общая ситуация по городам
+    2. Кто демпингует / кто дорогой
+    3. Где мы теряем деньги (недооценка)
+    4. Где мы проигрываем рынку (завышение)
+    5. Товары с нестабильным рынком
+    
+    ФОРМАТИРОВАНИЕ:
+    - НЕ используй LaTeX ($...$)
+    - пиши обычный текст
+    - вместо avg_diff_pct → "средняя разница (%)"
+    
+    Формат:
+    - кратко
+    - четко
+    - по пунктам
+    - с конкретными товарами и городами
+    """
+    
+#     def build_segment_prompt(self, context: dict) -> str:
+#         return f"""
+# Ты аналитик фармацевтического ритейла.
+
+# ====================
+# КОНТЕКСТ
+# ====================
+
+# Сегмент: {context["segment"]}
+
+# ВАЖНО:
+# - our_pharmacy — наша аптека (ФГ)
+# - competitor_pharmacy — конкурент
+# - сравнение идет ПАРАМИ (это ключевая логика)
+
+# ====================
+# АГРЕГИРОВАННЫЕ ДАННЫЕ (ОСНОВА АНАЛИЗА)
+# ====================
+
+# {json.dumps(context["pair_summary"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# ====================
+# ГОТОВЫЕ ИНСАЙТЫ
+# ====================
+
+# {json.dumps(context["insights"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# ====================
+# ЗАДАЧА
+# ====================
+
+# Сделай структурированный отчет:
+
+# 1. Общая ситуация по сегменту
+# 2. Основные конкуренты (ТОЛЬКО из данных)
+# 3. Где мы проигрываем (overprice)
+# 4. Где мы выигрываем (underprice)
+# 5. Конкретные рекомендации по ценам
+
+# ЗАПРЕЩЕНО:
+# - выдумывать конкурентов
+# - путать наши аптеки и конкурентов
+# - делать выводы без данных
+
+# ФОРМАТИРОВАНИЕ:
+# - НЕ используй LaTeX ($...$)
+# - пиши обычный текст
+# - вместо avg_diff_pct → "средняя разница (%)"
+
+# ПИШИ:
+# - четко
+# - по делу
+# - с цифрами
+# """
+
+#     def build_segment_prompt(self, context: dict) -> str:
+#             return f"""
+# Ты аналитик фармацевтического ритейла.
+
+# ====================
+# КОНТЕКСТ
+# ====================
+
+# Сегмент: {context["segment"]}
+
+# ВАЖНО:
+# - our_pharmacy — наша аптека (ФГ)
+# - competitor_pharmacy — конкурент
+# - сравнение идет ПАРАМИ (это ключевая логика)
+
+# ====================
+# АГРЕГИРОВАННЫЕ ДАННЫЕ (ОСНОВА АНАЛИЗА)
+# ====================
+
+# {json.dumps(context["pair_summary"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# ====================
+# ГОТОВЫЕ ИНСАЙТЫ
+# ====================
+
+# {json.dumps(context["insights"], ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# ====================
+# ЗАДАЧА
+# ====================
+
+# Сделай структурированный отчет:
+
+# 1. Общая ситуация по сегменту
+# 2. Основные конкуренты (ТОЛЬКО из данных)
+# 3. Где мы проигрываем (overprice)
+# 4. Где мы выигрываем (underprice)
+
+# ЗАПРЕЩЕНО:
+# - выдумывать конкурентов
+# - путать наши аптеки и конкурентов
+# - делать выводы без данных
+
+# ФОРМАТИРОВАНИЕ:
+# - НЕ используй LaTeX ($...$)
+# - пиши обычный текст
+# - вместо avg_diff_pct → "средняя разница (%)"
+
+# ПИШИ:
+# - кратко
+# - четко
+# - по делу
+# - с цифрами
+# - не делай никаких выводов
+# - не давай никаких советов
+# """
     def build_segment_prompt(self, context: dict) -> str:
-        return f"""
+            return f"""
 Ты аналитик фармацевтического ритейла.
 
 ====================
@@ -94,10 +259,8 @@ class PromptBuilder:
 Сделай структурированный отчет:
 
 1. Общая ситуация по сегменту
-2. Основные конкуренты (ТОЛЬКО из данных)
-3. Где мы проигрываем (overprice)
-4. Где мы выигрываем (underprice)
-5. Конкретные рекомендации по ценам
+2. **Таблица Где мы проигрываем (overprice)**
+3. **Таблица Где мы выигрываем (underprice)**
 
 ЗАПРЕЩЕНО:
 - выдумывать конкурентов
@@ -110,9 +273,12 @@ class PromptBuilder:
 - вместо avg_diff_pct → "средняя разница (%)"
 
 ПИШИ:
+- кратко
 - четко
 - по делу
 - с цифрами
+- не делай никаких выводов
+- не давай никаких советов
 """
     
     def build_chat_prompt(self, question: str, context: dict) -> str:
@@ -387,6 +553,26 @@ LIMIT 50
 Верни только SQL.
 """
     
+#     def build_answer_prompt(self, question: str, data: list) -> str:
+#         return f"""
+# Ты аналитик фармацевтического ритейла.
+
+# ВОПРОС:
+# {question}
+
+# ДАННЫЕ:
+# {json.dumps(data, ensure_ascii=False, indent=2, cls=DecimalEncoder)}
+
+# ФОРМАТИРОВАНИЕ:
+# - НЕ используй LaTeX ($...$)
+# - пиши обычный текст
+# - вместо avg_diff_pct → "средняя разница (%)"
+
+# Объясни:
+# - кратко
+# - по делу
+# - с выводами
+# """
     def build_answer_prompt(self, question: str, data: list) -> str:
         return f"""
 Ты аналитик фармацевтического ритейла.
@@ -405,7 +591,6 @@ LIMIT 50
 Объясни:
 - кратко
 - по делу
-- с выводами
 """
     
     def build_over_prompt(self, question: str) -> str:
@@ -427,8 +612,47 @@ LIMIT 50
 Отвечай кратко и по делу
 """
 
+#     def build_summary(self, segment_reports: list):
+#         return f"""
+# Ты аналитик фармацевтического ритейла.
+
+# У тебя есть отчеты по сегментам:
+
+# {json.dumps(segment_reports, ensure_ascii=False, indent=2)}
+
+# ФОРМАТИРОВАНИЕ:
+# - НЕ используй LaTeX ($...$)
+# - пиши обычный текст
+# - вместо avg_diff_pct → "средняя разница (%)"
+
+# Сделай общий вывод:
+
+# 1. Какие города проблемные
+# 2. Общая стратегия цен
+# 3. Где теряем деньги
+# 4. 5 ключевых действий
+# """
+    # def build_summary(self, segment_reports: list):
+    #         return f"""
+    # Ты аналитик фармацевтического ритейла.
+    
+    # У тебя есть отчеты по сегментам:
+    
+    # {json.dumps(segment_reports, ensure_ascii=False, indent=2)}
+    
+    # ФОРМАТИРОВАНИЕ:
+    # - НЕ используй LaTeX ($...$)
+    # - пиши обычный текст
+    # - вместо avg_diff_pct → "средняя разница (%)"
+    
+    # Сделай общий вывод:
+    
+    # 1. Какие города проблемные
+    # 2. Общая стратегия цен
+    # 3. Где теряем деньги
+    # """
     def build_summary(self, segment_reports: list):
-        return f"""
+                return f"""
 Ты аналитик фармацевтического ритейла.
 
 У тебя есть отчеты по сегментам:
@@ -443,7 +667,11 @@ LIMIT 50
 Сделай общий вывод:
 
 1. Какие города проблемные
-2. Общая стратегия цен
-3. Где теряем деньги
-4. 5 ключевых действий
+2. Где теряем деньги
+
+Правила:
+- кратко
+- по делу
+- не делай никаких выводов
+- не давай никаких советов
 """
